@@ -1,6 +1,8 @@
+// src/app/cafes/page.tsx
 import { cafes } from '@/data/cafes';
 import BuscadorCafes from './BuscadorCafes';
-import FormularioSuscripcion from '../components/FormularioSuscripcion';
+import FormularioSuscripcion from '@/components/FormularioSuscripcion';
+import ValoracionesCafe from '@/components/ValoracionesCafe';
 
 export default function PaginaCafes() {
   return (
@@ -9,6 +11,7 @@ export default function PaginaCafes() {
       <p className="text-gray-600 mb-8">Explora nuestra variedad de granos de especialidad de origen ético.</p>
 
       <BuscadorCafes cafes={cafes} />
+      <ValoracionesCafe cafes={cafes} />
       <FormularioSuscripcion />
     </main>
   );
