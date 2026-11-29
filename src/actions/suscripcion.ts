@@ -8,9 +8,33 @@ import { auth } from "@/lib/auth";
 import { db } from "@/db";
 import { clientes, suscripciones } from "@/db/schema";
 
-export interface SuscripcionActionState {
+export interface FormState {
   mensaje: string;
   exito: boolean;
+}
+
+export type SuscripcionActionState = FormState;
+
+export async function suscribirClub(
+  _prevState: FormState | unknown,
+  formData: FormData
+): Promise<FormState> {
+  const email = formData.get("email") as string;
+  const cafeFavorito = formData.get("cafeFavorito") as string;
+
+  if (!email || !email.includes("@")) {
+    return {
+      mensaje: "Por favor, introduce un correo electrónico válido.",
+      exito: false,
+    };
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, 800));
+
+  return {
+    mensaje: `¡Suscripción completada! Te enviaremos tu selección de ${cafeFavorito || "café de especialidad"} a ${email}.`,
+    exito: true,
+  };
 }
 
 const DURACIONES_PERMITIDAS = [1, 2, 3] as const;
@@ -68,7 +92,6 @@ export async function obtenerSuscripcionActual() {
       .returning();
   }
 
-  // Reactivación automática si el periodo de pausa ya venció
   if (
     suscripcion.estado === "pausada" &&
     suscripcion.pausaHasta &&
