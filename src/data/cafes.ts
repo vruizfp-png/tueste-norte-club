@@ -1,3 +1,4 @@
+// src/data/cafes.ts
 export type Cafe = {
   id: number;
   slug: string;
