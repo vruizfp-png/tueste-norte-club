@@ -5,7 +5,9 @@ import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db } from "@/db";
 import { clientes } from "@/db/schema";
+import { obtenerSuscripcionActual } from "@/actions/suscripcion";
 import BotonCerrarSesion from "@/components/BotonCerrarSesion";
+import ControlSuscripcion from "@/components/ControlSuscripcion";
 
 export default async function PerfilPage() {
   const session = await auth.api.getSession({
@@ -21,9 +23,11 @@ export default async function PerfilPage() {
     .from(clientes)
     .where(eq(clientes.userId, session.user.id));
 
+  const datosSuscripcion = await obtenerSuscripcionActual();
+
   return (
-    <main className="mx-auto max-w-2xl px-4 py-12">
-      <div className="mb-6 flex items-center justify-between">
+    <main className="mx-auto max-w-2xl px-4 py-12 space-y-6">
+      <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-stone-100">Área de Socio</h1>
         <BotonCerrarSesion />
       </div>
@@ -47,6 +51,19 @@ export default async function PerfilPage() {
           </p>
         </div>
       </div>
+
+      {datosSuscripcion && (
+        <ControlSuscripcion
+          plan={datosSuscripcion.suscripcion.plan}
+          estadoInicial={datosSuscripcion.suscripcion.estado}
+          pausaHastaIso={
+            datosSuscripcion.suscripcion.pausaHasta
+              ? datosSuscripcion.suscripcion.pausaHasta.toISOString()
+              : null
+          }
+          mesesPausa={datosSuscripcion.suscripcion.mesesPausa}
+        />
+      )}
     </main>
   );
 }
